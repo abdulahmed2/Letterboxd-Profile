@@ -1,7 +1,10 @@
 {
-  "dependencies": {
-    "@tailwindcss/cli": "^4.1.12",
-    "@tailwindcss/vite": "^4.1.8",
-    "tailwindcss": "^4.1.12"
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -i src/input.css -o static/style.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   }
 }

@@ -4,12 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Letterboxd Profile Scraper</title>
-    <link rel="icon" type="image/x-icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTH45TgrphrMnMTlMx9wpG_Jj7JoBzrI9zAfg&s">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="{{ url_for('static', filename='icon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-    </style>
 </head>
 
 <body class="bg-[#14181C] text-white min-h-screen flex flex-col items-center justify-center relative">
@@ -24,7 +21,7 @@
     </div>
 
     <div class="bg-[#2C3440] rounded-xl shadow-2xl p-8 border border-[#445566]">
-      <form id="scrape-form" method="POST" class="space-y-6">
+      <form id="scrape-form" method="POST" enctype="multipart/form-data" class="space-y-6">
         {% if error %}
           <div class="bg-red-500/10 border border-red-500 text-red-400 p-3 rounded-md text-sm text-center">
             {{error}}
@@ -32,8 +29,15 @@
         {% endif %}
         
         <div>
-          <label class="block mb-2 text-sm font-semibold text-[#8AA8CC] uppercase tracking-wider">Letterboxd Username</label>
-          <input type="text" name="userInput" class="w-full bg-[#14181C] border border-[#445566] text-white text-lg rounded-md block p-3 focus:ring-2 focus:ring-[#00E054] focus:border-transparent outline-none transition-all" placeholder="e.g. abdulahmed2" required />
+          <label for="export" class="block mb-2 text-sm font-semibold text-[#8AA8CC] uppercase tracking-wider">Letterboxd Export</label>
+          <input type="file" id="export" name="export" accept=".zip" class="w-full bg-[#14181C] border border-[#445566] text-[#8AA8CC] rounded-md block p-3 cursor-pointer file:mr-4 file:rounded file:border-0 file:bg-[#445566] file:px-3 file:py-1 file:text-white focus:ring-2 focus:ring-[#00E054] outline-none" />
+          <p class="mt-2 text-sm text-[#8AA8CC]">Includes every film you've logged. <a href="https://letterboxd.com/settings/data/" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">Download yours from Letterboxd</a>, then upload the .zip here.</p>
+        </div>
+
+        <div>
+          <label for="username" class="block mb-2 text-sm font-semibold text-[#8AA8CC] uppercase tracking-wider">Or a Username</label>
+          <input type="text" id="username" name="userInput" pattern="[A-Za-z0-9_]{2,15}" class="w-full bg-[#14181C] border border-[#445566] text-white text-lg rounded-md block p-3 focus:ring-2 focus:ring-[#00E054] focus:border-transparent outline-none transition-all" placeholder="e.g. abdulahmed2" />
+          <p class="mt-2 text-sm text-[#8AA8CC]">Letterboxd often blocks this one.</p>
         </div>
         
         <button type="submit" class="w-full text-[#14181C] bg-[#00E054] hover:bg-[#00c048] font-bold rounded-md text-lg px-5 py-3 text-center transition-colors shadow-[0_0_15px_rgba(0,224,84,0.3)]">
@@ -69,50 +73,6 @@
   </div>
 
   <!-- JAVASCRIPT FOR LOADING SCREEN -->
-  <script>
-    document.getElementById('scrape-form').addEventListener('submit', function(e) {
-      // 1. Show the loading overlay and hide the main content
-      document.getElementById('main-content').style.opacity = '0';
-      setTimeout(() => {
-        document.getElementById('main-content').classList.add('hidden');
-        document.getElementById('loading-overlay').classList.remove('hidden');
-      }, 300);
-
-      // 2. Setup the rotating film quotes
-      const quotes = [
-        '"I\'ll be back."<br><span class="text-sm not-italic text-[#445566]">— The Terminator</span>',
-        '"May the Force be with you."<br><span class="text-sm not-italic text-[#445566]">— Star Wars</span>',
-        '"Just keep swimming."<br><span class="text-sm not-italic text-[#445566]">— Finding Nemo</span>',
-        '"Roads? Where we\'re going we don\'t need roads."<br><span class="text-sm not-italic text-[#445566]">— Back to the Future</span>',
-        '"I feel the need... the need for speed."<br><span class="text-sm not-italic text-[#445566]">— Top Gun</span>',
-        '"To infinity and beyond!"<br><span class="text-sm not-italic text-[#445566]">— Toy Story</span>',
-        '"I\'m going to make him an offer he can\'t refuse."<br><span class="text-sm not-italic text-[#445566]">— The Godfather</span>'
-      ];
-      
-      let quoteIndex = 0;
-      const quoteEl = document.getElementById('loading-quote');
-      
-      // Change quote every 3.5 seconds
-      setInterval(() => {
-        quoteEl.style.opacity = '0'; // Fade out
-        setTimeout(() => {
-          quoteIndex = (quoteIndex + 1) % quotes.length;
-          quoteEl.innerHTML = quotes[quoteIndex];
-          quoteEl.style.opacity = '1'; // Fade in
-        }, 500); 
-      }, 3500);
-
-      // 3. The Easter Egg: Change the title if it takes longer than 12 seconds
-      setTimeout(() => {
-        const titleEl = document.getElementById('loading-title');
-        titleEl.style.opacity = '0';
-        setTimeout(() => {
-          titleEl.innerText = "Man, you've watched a lot of films...";
-          titleEl.style.opacity = '1';
-        }, 500);
-      }, 12000);
-      
-    });
-  </script>
+  <script src="{{ url_for('static', filename='loading.js') }}"></script>
 </body>
 </html>
